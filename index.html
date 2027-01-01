@@ -47,7 +47,7 @@ h1{font-size:clamp(40px,12.4vw,54px);line-height:.94;font-weight:900;text-wrap:b
 <section class="scherm" id="swipen" hidden><div class="kop"><span class="av" id="ik"></span><span id="stand"></span><button id="hulp" aria-label="Uitleg over swipen">Uitleg</button><button id="wissel">Wissel</button></div><div class="stapel" id="stapel"></div>
 <div class="knoppen"><button id="k-terug" aria-label="Vorige kaart terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3" transform="translate(0 -2)"/></svg></button><button id="k-nee" aria-label="Liever niet"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><button id="k-moet" aria-label="Moet echt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.5 3.2 6.8 7.3.9-5.4 5.1 1.4 7.4L12 18l-6.500 3.700 1.400-7.400L1.500 9.200l7.300-.9z"/></svg></button><button id="k-ja" aria-label="Wil ik"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.500C4 15.500 1.500 12 1.500 8A5.500 5.500 0 0 1 12 5.800 5.500 5.500 0 0 1 22.500 8c0 4-2.500 7.500-10.500 13.500z"/></svg></button></div></section>
 <style>
-#matches,#maken{overflow-y:auto;background:var(--wit);color:var(--ink)}#matches h2,#maken h2{font-size:32px;font-weight:900;line-height:1.05}#matches h3{font-size:20px;font-weight:900;margin:22px 0 8px}
+#matches,#maken,#alle{overflow-y:auto;background:var(--wit);color:var(--ink)}#matches h2,#maken h2,#alle h2{font-size:32px;font-weight:900;line-height:1.05}#matches h3{font-size:20px;font-weight:900;margin:22px 0 8px}
 .rij{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:2px solid #12303b1f}.mini{flex:none;width:76px;height:76px;border-radius:16px;overflow:hidden;position:relative}.mini svg,.mini img{width:100%;height:100%;object-fit:cover;display:block}.rij b{font-size:18px;line-height:1.15;display:block}.avs{display:flex;gap:5px;margin-top:6px}.avs .av{width:28px;height:28px;font-size:13px}.avs .av.ster::after{margin:-20px 0 0 20px;font-size:13px}
 #maken label{display:block;font-weight:700;margin-top:14px}#maken input:not([type=file]),#maken textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 12px;border:2px solid #12303b55;border-radius:12px;background:#fff;font-weight:500;font-size:17px}
 .soorten{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.soorten button{border-radius:14px;overflow:hidden;border:3px solid transparent;padding:0;font-size:13px;font-weight:700;background:#12303b12}.soorten svg{display:block;width:100%;height:58px}.soorten span{display:block;padding:4px 0 5px}.soorten [aria-pressed=true]{border-color:var(--roze);background:#fff}
@@ -57,14 +57,18 @@ h1{font-size:clamp(40px,12.4vw,54px);line-height:.94;font-weight:900;text-wrap:b
 @keyframes op{from{opacity:0}}@keyframes plof{from{scale:.2;opacity:0}}@keyframes val{to{transform:translateY(110vh) rotate(540deg)}}
 .bericht{position:absolute;left:16px;right:16px;top:12px;z-index:8;background:var(--wit);color:var(--ink);border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px #05222f66}
 #net{background:var(--brem);color:var(--ink);font-weight:700;font-size:15px;padding:8px 16px;text-align:center}
+#alle .rij{align-items:flex-start;flex-wrap:wrap}#alle .rij>div:nth-child(2){flex:1}#alle .rij.dicht .mini,#alle .rij.dicht b{opacity:.45}#alle .rij small{display:block;font-size:14px;color:#48636d;margin-top:3px}
+.acties{display:flex;flex-wrap:wrap;gap:8px;width:100%}.acties button,.lijnknop{min-height:44px;padding:6px 14px;border:2px solid #12303b55;border-radius:12px;font-weight:700;font-size:15px;color:var(--ink)}.acties .rood,.lijnknop{color:#a5281b;border-color:#a5281b66}.lijnknop{margin-top:18px}.leeg .lijnknop{color:var(--wit);border-color:transparent;text-decoration:underline;margin:0}
+.kijk{position:absolute;inset:0;z-index:7;background:var(--zee);display:flex;flex-direction:column;padding:14px 16px;gap:12px}.kijk .vlak{position:relative;flex:1;min-height:0}.kijk .kaart{cursor:default}.kijk .knop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kijk .knop button{min-height:50px;border-radius:14px;background:var(--wit);color:var(--ink);font-weight:700}.kijk .knop button:nth-child(2){background:var(--brem)}
 .proef{font-size:15px;color:#4a646d;margin-top:6px}
 </style>
 <section class="scherm" id="matches" hidden><h2>Matches</h2><div id="lijst"></div></section>
-<section class="scherm" id="maken" hidden><h2>Maak een kaart</h2><p class="proef">Ze komt bij iedereen in de stapel.</p>
-<label>Wat gaan we doen?<input id="m-titel" maxlength="40" autocomplete="off"></label><label>Waarom is dat leuk?<input id="m-tekst" maxlength="90" autocomplete="off"></label><label>Waar?<input id="m-plek" maxlength="30" autocomplete="off"></label>
+<section class="scherm" id="alle" hidden><h2>Alle kaarten</h2><p class="proef">Wat je hier aanpast of verbergt, geldt meteen voor iedereen.</p><div class="acties" style="margin-top:12px"><button id="a-link">Kopieer de link voor het gezin</button><button id="a-wis" class="rood" hidden></button></div><div id="a-lijst" style="margin-top:12px"></div></section>
+<section class="scherm" id="maken" hidden><h2 id="m-kop">Maak een kaart</h2><p class="proef" id="m-zin">Ze komt bij iedereen in de stapel.</p>
+<label>Wat gaan we doen?<input id="m-titel" maxlength="40" autocomplete="off"></label><label>Waarom is dat leuk?<input id="m-tekst" maxlength="120" autocomplete="off"></label><label>Waar?<input id="m-plek" maxlength="40" autocomplete="off"></label>
 <label id="l-soort">Soort</label><div class="soorten" id="soorten" role="group" aria-labelledby="l-soort"></div><label>Eigen foto, mag ook leeg blijven<input type="file" id="m-foto" accept="image/*" style="display:block;margin-top:6px;max-width:100%"></label>
-<div class="voor" id="voor"></div><p id="m-fout" role="alert"></p><button class="grote" id="m-klaar">Leg in de stapel</button></section>
-<nav class="onder" id="onder" hidden><button data-n="swipen">Swipen</button><button data-n="matches">Matches</button><button data-n="maken">Kaart maken</button></nav>
+<button type="button" class="lijnknop" id="m-fotoweg" hidden style="align-self:flex-start;margin-top:10px">Haal foto weg</button><div class="voor" id="voor"></div><p id="m-fout" role="alert"></p><button class="grote" id="m-klaar">Leg in de stapel</button></section>
+<nav class="onder" id="onder" hidden><button data-n="alle" hidden>Alle kaarten</button><button data-n="swipen">Swipen</button><button data-n="matches">Matches</button><button data-n="maken">Kaart maken</button></nav>
 <div id="boven" aria-live="polite"></div></div>
 <script>
 {
@@ -119,7 +123,9 @@ regen:()=>{let d='';const r=rnd(31);for(let i=0;i<46;i++){const x=r()*380,y=r()*
 const SO={Wandeling:'wandel',Strand:'strand',Boot:'eiland',Dorp:'dorp',Eten:'eten',Avond:'nacht',Regendag:'regen'};
 // De namen en de geheime code staan in de link, niet in dit bestand.
 const DB='https://bretagne-match-default-rtdb.europe-west1.firebasedatabase.app';
-const haal=(s,d)=>{try{return JSON.parse(localStorage.getItem('bm-'+s))??d}catch(e){return d}},leg=(s,v)=>{try{localStorage.setItem('bm-'+s,JSON.stringify(v))}catch(e){}};
+// ?klaarzetten: kaarten voorbereiden; swipes blijven dan in het geheugen en gaan nergens heen
+const ZET=/[?&]klaarzetten\b/.test(location.search),alleenHier={volg:1,gezien:1};
+const haal=(s,d)=>{if(ZET){if(alleenHier[s])return d;if(s=='wie')s='z-wie'}try{return JSON.parse(localStorage.getItem('bm-'+s))??d}catch(e){return d}},leg=(s,v)=>{if(ZET){if(alleenHier[s])return;if(s=='wie')s='z-wie'}try{localStorage.setItem('bm-'+s,JSON.stringify(v))}catch(e){}};
 const LR=/^#([a-z0-9]{20,40})((?:-[^-]+)+)$/i;let link=location.hash;if(LR.test(link))leg('link',link);else link=haal('link','');
 const [,G,NS]=LR.exec(link)||[,'',''];let W=[];try{W=decodeURIComponent(NS).split('-').filter(Boolean)}catch(e){}
 const KL=Object.fromEntries(W.map((n,i)=>[n,['#0f7a5c','#b5427a','#c2560a','#5b4bc4','#1d5f8a','#8a5a3c'][i%6]]));
@@ -144,14 +150,17 @@ const BASIS=[
 {id:"eten",s:"Regendag",t:"Crêpes-wedstrijd",d:"Regen? Iedereen bakt er een, de gekste vulling wint.",p:"Op de camping",f:"een avond",b:"eten"}];
 let wie=haal('wie',''),volg=haal('volg',[]),gezien=haal('gezien',[]),wacht=haal('wacht',{}),soort='Wandeling',foto='';
 if(!W.includes(wie)){wie='';volg=[]}
-let srv={},st={},K=[...BASIS],geladen=false,eerst='';
+let srv={},st={},K=[...BASIS],ALLE=K,proef={},geladen=false,eerst='';
 const bewaar=()=>{leg('wie',wie);leg('volg',volg);leg('gezien',gezien);leg('wacht',wacht)};
 const zet=(o,pad,v)=>{const d=pad.split('/').filter(Boolean),l=d.pop();for(const x of d)o=o[x]&&typeof o[x]=='object'?o[x]:(o[x]={});if(v===null)delete o[l];else o[l]=v};
 const tk=(x,n)=>String(x??'').slice(0,n);
 // wat de databank zegt, met daarover wat nog verstuurd moet worden
-const bouw=()=>{st=JSON.parse(JSON.stringify(srv));for(const [p,v] of Object.entries(wacht))zet(st,p,v);
- const e=Object.entries(st.kaarten||{}).filter(([,k])=>k&&k.t).map(([id,k])=>{const s=Object.hasOwn(SO,k.s)?k.s:'Wandeling';return {id,eigen:1,s,b:SO[s],t:tk(k.t,40),d:tk(k.d,90),p:tk(k.p,30),van:tk(k.van,30),tijd:+k.tijd||0,foto:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(k.foto||'')?k.foto:''}}).sort((a,b)=>a.tijd-b.tijd);
- K=[...BASIS,...e];const i=K.findIndex(k=>k.id==eerst);if(i>0)K.unshift(...K.splice(i,1))};
+const bouw=()=>{st=JSON.parse(JSON.stringify(srv));for(const [p,v] of Object.entries(wacht))zet(st,p,v);if(ZET&&wie)(st.keus||={})[wie]=proef;
+ const vast=Object.fromEntries(BASIS.map(k=>[k.id,1])),los=Object.entries(st.kaarten||{}).filter(([,k])=>k&&k.t).map(([id,k])=>{const s=Object.hasOwn(SO,k.s)?k.s:'Wandeling';return {id,eigen:1,s,b:SO[s],t:tk(k.t,40),d:tk(k.d,120),p:tk(k.p,40),van:tk(k.van,30),tijd:+k.tijd||0,foto:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(k.foto||'')?k.foto:''}}).sort((a,b)=>a.tijd-b.tijd);
+ // een kaart met het nummer van een vaste kaart is een aangepaste versie daarvan
+ const e=los.filter(k=>!vast[k.id]),om=Object.fromEntries(los.filter(k=>vast[k.id]).map(k=>[k.id,k]));
+ ALLE=[...BASIS.map(k=>{const o=om[k.id];return o?{...k,s:o.s,l:o.s==k.s?k.l:undefined,t:o.t,d:o.d,p:o.p,foto:o.foto,tijd:o.tijd,anders:1}:k}),...e].map(k=>st.verborgen?.[k.id]?{...k,dicht:1}:k);
+ K=ALLE.filter(k=>!k.dicht);const i=K.findIndex(k=>k.id==eerst);if(i>0)K.unshift(...K.splice(i,1))};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const beeld=k=>k.foto?`<img alt="" src="${k.foto}">`:(T[k.b]||T.wandel)();
 const binnen=k=>`<div class="beeld">${beeld(k)}<span class="soort">${esc(k.l||k.s)}</span></div><div class="tekst"><h2>${esc(k.t)}</h2><p>${esc(k.d)}</p><div class="feit"><span>${esc(k.p)}</span>${k.f?`<span>${esc(k.f)}</span>`:''}${k.u?`<a href="${k.u}" target="_blank" rel="noopener">Meer weten</a>`:''}${k.van?`<span>van ${esc(k.van)}</span>`:''}</div></div>`;
@@ -159,7 +168,7 @@ const stem=(k,n)=>st.keus?.[n]?.[k.id];
 const avs=k=>`<div class="avs">${W.map(n=>{const v=stem(k,n);return `<span class="av ${v?'':'nee'} ${v==2?'ster':''}" style="--k:${KL[n]}" title="${esc(n)}: ${v==2?'moet echt':v?'wil dit':v===0?'liever niet':'nog niet gekozen'}">${esc([...n][0])}</span>`}).join('')}</div>`;
 const isMatch=k=>W.length>0&&W.every(n=>stem(k,n)>0);
 // --- schermen
-const toon=n=>{for(const q of ['start','swipen','matches','maken'])$('#'+q).hidden=q!=n;$('#onder').hidden=n=='start';document.querySelectorAll('#onder button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));if(n=='swipen')stapel();if(n=='matches')lijst();if(n=='maken')voorbeeld()};
+const toon=n=>{for(const q of ['start','swipen','matches','maken','alle'])$('#'+q).hidden=q!=n;$('#onder').hidden=n=='start';document.querySelectorAll('#onder button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));if(n=='swipen')stapel();if(n=='matches')lijst();if(n=='maken')voorbeeld();if(n=='alle')toonAlle()};
 const poster=()=>{const q=rnd(41);let st='',sp='',ho='';
  for(let i=0;i<26;i++)st+=C(q()*390,q()*210,.7+q()*1.3,'#fff6d6',`opacity="${(.35+q()*.5).toFixed(2)}"`);
  for(let i=0;i<22;i++){const t=i/21,w=(12+q()*34)*(.5+t);sp+=R(262-w/2+(q()-.5)*26*t,452+t*128,w,3.2,'#ffe3a0',`rx="1.6" opacity="${(.95-t*.55).toFixed(2)}"`)}
@@ -181,23 +190,23 @@ const poster=()=>{const q=rnd(41);let st='',sp='',ho='';
  +[['#e4503a',196,664,.98],['#1d7fae',222,666,1.04],['#ffc52e',248,664,.86],['#8f7bff',274,666,.9]].map(a=>puf(a[1],a[2],a[3],a[0])).join('')
  +ho+meeuw(318,372,.9,'#fff3dc')+meeuw(350,390,.6,'#fff3dc')+'</svg>'};
 $('#start').insertAdjacentHTML('afterbegin',poster());
-const nogVan=n=>{if(!geladen)return '';const g=K.filter(k=>stem(k,n)!==undefined).length;return g==K.length?'klaar':`nog ${K.length-g}`};
+const nogVan=n=>{if(!geladen||ZET)return '';const g=K.filter(k=>stem(k,n)!==undefined).length;return g==K.length?'klaar':`nog ${K.length-g}`};
 const toonNamen=()=>{$('#namen').innerHTML=W.map(n=>`<button data-w="${esc(n)}"><span class="av" style="--k:${KL[n]}">${esc([...n][0])}</span><span>${esc(n)}<small>${nogVan(n)}</small></span></button>`).join('')};toonNamen();
-$('#namen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(wie!=b.dataset.w)volg=[];wie=b.dataset.w;bewaar();toon('swipen');vier()});
-$('#onder').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toon(b.dataset.n)});
+$('#namen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(wie!=b.dataset.w)volg=[];wie=b.dataset.w;proef={};bewaar();bouw();toon(ZET?'alle':'swipen');vier()});
+$('#onder').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n=='maken')bewerkKaart('');toon(b.dataset.n)});
 $('#wissel').addEventListener('click',()=>{wie='';volg=[];eerst='';bewaar();toonNamen();toon('start')});
 const over=()=>K.filter(k=>stem(k,wie)===undefined);
 let top3='',vast=false;
 const top=()=>over().slice(0,3).map(k=>k.id).join()+(over().length?'':'klaar'+K.filter(isMatch).length);
 const stapel=()=>{top3=top();const o=over(),s=$('#stapel');$('#ik').textContent=[...wie][0];$('#ik').style.setProperty('--k',KL[wie]);$('#hulp').hidden=!o.length;$('#stand').textContent=o.length?`Nog ${o.length} ${o.length==1?'kaart':'kaarten'}`:'Klaar!';$('#k-terug').disabled=!volg.length;for(const q of ['nee','moet','ja'])$('#k-'+q).hidden=!o.length;
- if(!o.length){const n=K.filter(isMatch).length;s.innerHTML=`<div class="leeg"><h2>Alle kaarten gehad. ${n} ${n==1?'match':'matches'}!</h2><button class="grote" data-n="matches">Bekijk de matches</button><button class="grote stil" data-n="maken">Maak zelf een kaart</button></div>`;return}
+ if(!o.length){const n=K.filter(isMatch).length;s.innerHTML=`<div class="leeg"><h2>Alle kaarten gehad. ${n} ${n==1?'match':'matches'}!</h2><button class="grote" data-n="matches">Bekijk de matches</button><button class="grote stil" data-n="maken">Maak zelf een kaart</button><button class="lijnknop" data-wis>${ZET?'Blader opnieuw':'Wis mijn keuzes'}</button></div>`;return}
  s.innerHTML=o.slice(0,3).map((k,i)=>`<article class="kaart" data-id="${esc(k.id)}" style="z-index:${3-i};transform-origin:50% 100%;transform:translateY(${i*8}px) scale(${1-i*.05})">${binnen(k)}<span class="stempel ja">WIL IK</span><span class="stempel nee">NEE</span><span class="stempel moet">MOET ECHT</span></article>`).join('');sleep(s.firstElementChild);if(!gelezen)s.insertAdjacentHTML('beforeend',uitleg())};
 // uitleg over de eerste kaart, één keer per toestel
 let gelezen=haal('uitleg',false);const pijl=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const uitleg=()=>`<div class="uitleg" role="dialog" aria-label="Zo werkt het"><h2>Zo swipe je</h2><div class="u-moet">${pijl('M24 42V7M10 21L24 7l14 14')}<b>Omhoog: moet echt</b><small>Telt dubbel en komt hoger bij de matches.</small></div><div class="lr"><div class="u-nee">${pijl('M42 24H7M21 10L7 24l14 14')}<b>Links: nee</b><small>Liever iets anders.</small></div><div class="u-ja">${pijl('M6 24h35M27 10l14 14-14 14')}<b>Rechts: wil ik</b><small>Dit lijkt me leuk.</small></div></div><p>De knoppen onderaan doen hetzelfde. Met de ronde pijl haal je de vorige kaart terug. Kiest iedereen rechts of omhoog, dan is het een match.</p><button class="grote" data-u>Begin met swipen</button></div>`;
 const snap=()=>{if(!gelezen){gelezen=true;leg('uitleg',true)}$('.uitleg')?.remove()};
 $('#hulp').addEventListener('click',()=>{if(!over().length||$('.uitleg'))return;$('#stapel').insertAdjacentHTML('beforeend',uitleg())});
-$('#stapel').addEventListener('click',e=>{if(e.target.closest('[data-u]'))return snap();const b=e.target.closest('[data-n]');if(b)toon(b.dataset.n)});
+$('#stapel').addEventListener('click',e=>{if(e.target.closest('[data-u]'))return snap();const w=e.target.closest('[data-wis]');if(w)return wis(w);const b=e.target.closest('[data-n]');if(b)toon(b.dataset.n)});
 let bezig=false;
 const weg=(el,v)=>{if(bezig||!el||!geladen)return;snap();bezig=true;const k=K.find(k=>k.id==el.dataset.id),w=innerWidth;el.style.transition='transform .3s ease-in';el.style.transform=v==2?'translateY(-130%)':`translateX(${v?w:-w}px) rotate(${v?24:-24}deg)`;const st=el.querySelector(v==2?'.moet':v?'.ja':'.nee');st.style.opacity=1;eerst='';volg.push(k.id);zend(`keus/${wie}/${k.id}`,v);setTimeout(()=>{bezig=false;stapel();vier()},260)};
 const sleep=el=>{let x0,y0,dx=0,dy=0,aan=false,t0;const st=q=>el.querySelector(q).style;
@@ -212,29 +221,51 @@ addEventListener('keydown',e=>{if($('#swipen').hidden||$('.feest'))return;const 
 const feest=k=>{const d=document.createElement('div');d.className='feest';d.setAttribute('role','dialog');d.setAttribute('aria-label','Match');d.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*47)%100}%;background:${['#ffc52e','#fffdf6','#0f5e78','#1f8a5b'][i%4]};animation-delay:${-(i*.37)%2.200}s"></i>`).join('')+`<h2>Match!</h2><div class="mini">${beeld(k)}</div><p>${esc(k.t)}</p>${avs(k)}<button class="grote">Verder</button>`;$('#boven').append(d);const b=d.querySelector('button');b.addEventListener('click',()=>{d.remove();const v=rij.shift();if(v)feest(v)});b.focus({preventScroll:true})};
 const rij=[];
 // nieuwe matches vieren, ook als een ander de laatste stem gaf
-const vier=()=>{if(!wie||!geladen||bezig||vast)return;const m=K.filter(isMatch),n=m.filter(k=>!gezien.includes(k.id));gezien=m.map(k=>k.id);bewaar();if(n.length>2)bericht(`${n.length} nieuwe matches! Kijk bij Matches.`);else{rij.push(...n);if(rij.length&&!$('.feest'))feest(rij.shift())}};
+const vier=()=>{if(ZET||!wie||!geladen||bezig||vast)return;const m=K.filter(isMatch),n=m.filter(k=>!gezien.includes(k.id));gezien=m.map(k=>k.id);bewaar();if(n.length>2)bericht(`${n.length} nieuwe matches! Kijk bij Matches.`);else{rij.push(...n);if(rij.length&&!$('.feest'))feest(rij.shift())}};
 const bericht=t=>{const d=document.createElement('div');d.className='bericht';d.textContent=t;$('#boven').append(d);setTimeout(()=>d.remove(),3200)};
 const lijst=()=>{const g=[['Iedereen wil dit',K.filter(isMatch)],['Bijna: nog één iemand nodig',K.filter(k=>!isMatch(k)&&W.filter(n=>stem(k,n)>0).length==W.length-1)]],punt=k=>W.reduce((n,x)=>n+(stem(k,x)||0),0);
- $('#lijst').innerHTML=g.map(([t,x])=>`<h3>${t}</h3>`+(x.length?x.sort((a,b)=>punt(b)-punt(a)).map(k=>`<div class="rij"><div class="mini">${beeld(k)}</div><div><b>${esc(k.t)}</b>${avs(k)}</div></div>`).join(''):'<p>Nog niets. Swipe eerst een paar kaarten.</p>')).join('')+'<p class="proef" style="margin:16px 0">Vol rondje: wil dit. Ster: moet echt. Stippellijn: nee, of nog niet gekozen.</p>'};
+ $('#lijst').innerHTML=g.map(([t,x])=>`<h3>${t}</h3>`+(x.length?x.sort((a,b)=>punt(b)-punt(a)).map(k=>`<div class="rij"><div class="mini">${beeld(k)}</div><div><b>${esc(k.t)}</b>${avs(k)}</div></div>`).join(''):'<p>Nog niets. Swipe eerst een paar kaarten.</p>')).join('')+'<p class="proef" style="margin:16px 0">Vol rondje: wil dit. Ster: moet echt. Stippellijn: nee, of nog niet gekozen.</p><button class="lijnknop" data-wis style="margin:0 0 20px">Wis mijn keuzes</button>'};
+$('#lijst').addEventListener('click',e=>{const w=e.target.closest('[data-wis]');if(w)wis(w)});
 // --- kaart maken
 $('#soorten').innerHTML=Object.keys(SO).map(s=>`<button type="button" data-s="${s}">${T[SO[s]]()}<span>${s}</span></button>`).join('');
-const nieuw=()=>({id:'e'+Date.now()+Math.random().toString(36).slice(2,6),eigen:1,s:soort,b:SO[soort],t:$('#m-titel').value.trim(),d:$('#m-tekst').value.trim(),p:$('#m-plek').value.trim(),foto,van:wie});
-const voorbeeld=()=>{document.querySelectorAll('#soorten button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==soort));const k=nieuw();k.t=k.t||'Jouw idee';k.d=k.d||'Zo ziet je kaart eruit.';$('#voor').innerHTML=`<article class="kaart" style="cursor:default">${binnen(k)}</article>`};
+// --- klaarzetten
+const zeker=k=>{if(k.dataset.zeker)return true;const t=k.textContent;k.dataset.zeker=1;k.textContent='Zeker? Tik nog eens';setTimeout(()=>{if(k.isConnected&&k.dataset.zeker){delete k.dataset.zeker;k.textContent=t}},4000);return false};
+const wis=k=>{if(ZET&&k.id!='a-wis'){proef={};volg=[];eerst='';bouw();return toon('swipen')}if(!zeker(k))return;delete k.dataset.zeker;const ids=new Set(Object.keys(srv.keus?.[wie]||{}));for(const p in wacht)if(p.startsWith(`keus/${wie}/`))ids.add(p.split('/')[2]);for(const id of ids)zendEcht(`keus/${wie}/${id}`,null);volg=[];eerst='';rij.length=0;bewaar();if(ZET)toonAlle();else{toon('swipen');vier();bericht('Je keuzes zijn gewist. Je kan opnieuw beginnen.')}};
+const toonAlle=()=>{const n=Object.keys(srv.keus?.[wie]||{}).filter(id=>wacht[`keus/${wie}/${id}`]!==null).length,w=$('#a-wis');w.hidden=!n;if(!w.dataset.zeker)w.textContent=`Wis mijn ${n} echte ${n==1?'keuze':'keuzes'}`;
+ $('#a-lijst').innerHTML=ALLE.map(k=>`<div class="rij${k.dicht?' dicht':''}" data-id="${esc(k.id)}"><div class="mini">${beeld(k)}</div><div><b>${esc(k.t)}</b><small>${esc([k.l||k.s,k.p,k.eigen?'van '+k.van:k.anders?'aangepast':'',k.dicht?'verborgen':''].filter(Boolean).join(' · '))}</small></div><div class="acties"><button data-a="kijk">Bekijk</button><button data-a="pas">Pas aan</button><button data-a="dicht">${k.dicht?'Toon weer':'Verberg'}</button>${k.eigen?'<button data-a="weg" class="rood">Verwijder</button>':k.anders?'<button data-a="weg" class="rood">Zet terug</button>':''}</div></div>`).join('')};
+$('#a-lijst').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.rij').dataset.id,k=ALLE.find(k=>k.id==id);if(!k)return;const a=b.dataset.a;
+ if(a=='kijk')kijk(id);if(a=='pas'){bewerkKaart(id);toon('maken');$('#maken').scrollTop=0}if(a=='dicht'){zendEcht('verborgen/'+id,k.dicht?null:true);toonAlle()}
+ if(a=='weg'&&zeker(b)){if(k.eigen){for(const n of W)if(srv.keus?.[n]?.[id]!==undefined)zendEcht(`keus/${n}/${id}`,null);if(k.dicht)zendEcht('verborgen/'+id,null)}zendEcht('kaarten/'+id,null);toonAlle()}});
+const kijk=id=>{let i=ALLE.findIndex(k=>k.id==id);const d=document.createElement('div');d.className='kijk';d.setAttribute('role','dialog');d.setAttribute('aria-label','Kaart bekijken');d.innerHTML='<div class="vlak"></div><div class="knop"><button data-k="-1">Vorige</button><button data-k="0">Sluit</button><button data-k="1">Volgende</button></div>';
+ const t=()=>{d.firstChild.innerHTML=`<article class="kaart">${binnen(ALLE[i])}</article>`};t();d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const s=+b.dataset.k;if(!s)return d.remove();i=(i+s+ALLE.length)%ALLE.length;t()});$('#boven').append(d)};
+$('#a-wis').addEventListener('click',e=>wis(e.currentTarget));
+$('#a-link').addEventListener('click',async()=>{const u=location.origin+location.pathname+link;try{await navigator.clipboard.writeText(u);bericht('Link gekopieerd. Plak ze in jullie groepschat.')}catch(e){prompt('Kopieer deze link:',u)}});
+let bewerk='';
+const bewerkKaart=id=>{if(!id&&!bewerk)return;bewerk=id;const k=ALLE.find(k=>k.id==id)||{};$('#m-titel').value=k.t||'';$('#m-tekst').value=k.d||'';$('#m-plek').value=k.p||'';$('#m-foto').value='';$('#m-fout').textContent='';foto=k.foto||'';soort=k.s||'Wandeling';$('#m-kop').textContent=id?'Pas kaart aan':'Maak een kaart';$('#m-zin').textContent=id?'De keuzes die al gemaakt zijn, blijven staan.':'Ze komt bij iedereen in de stapel.';$('#m-klaar').textContent=id?'Bewaar':'Leg in de stapel'};
+$('#m-fotoweg').addEventListener('click',()=>{foto='';$('#m-foto').value='';voorbeeld()});
+const nieuw=()=>{const b=bewerk&&ALLE.find(k=>k.id==bewerk);if(b)return {...b,s:soort,b:b.eigen?SO[soort]:b.b,l:soort==b.s?b.l:undefined,t:$('#m-titel').value.trim(),d:$('#m-tekst').value.trim(),p:$('#m-plek').value.trim(),foto};return nieuwe()};
+const nieuwe=()=>({id:'e'+Date.now()+Math.random().toString(36).slice(2,6),eigen:1,s:soort,b:SO[soort],t:$('#m-titel').value.trim(),d:$('#m-tekst').value.trim(),p:$('#m-plek').value.trim(),foto,van:wie});
+const voorbeeld=()=>{document.querySelectorAll('#soorten button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==soort));$('#m-fotoweg').hidden=!foto;const k=nieuw();k.t=k.t||'Jouw idee';k.d=k.d||'Zo ziet je kaart eruit.';$('#voor').innerHTML=`<article class="kaart" style="cursor:default">${binnen(k)}</article>`};
 $('#soorten').addEventListener('click',e=>{const b=e.target.closest('button');if(b){soort=b.dataset.s;voorbeeld()}});
 for(const q of ['#m-titel','#m-tekst','#m-plek'])$(q).addEventListener('input',()=>{$('#m-fout').textContent='';voorbeeld()});
 $('#m-foto').addEventListener('change',async e=>{const f=e.target.files[0];foto='';if(f)try{const b=await createImageBitmap(f),s=Math.min(1,800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);foto=c.toDataURL('image/jpeg',.72);if(foto.length>550000)foto=c.toDataURL('image/jpeg',.4)}catch(x){$('#m-fout').textContent='Die foto kan ik niet openen. Kies een andere.'}voorbeeld()});
-$('#m-klaar').addEventListener('click',()=>{const k=nieuw();if(!k.t){$('#m-fout').textContent='Geef je idee eerst een naam.';$('#m-titel').focus();return}const o={s:k.s,t:k.t,d:k.d,p:k.p,van:wie,tijd:Date.now()};if(foto)o.foto=foto;ken.add(k.id);zend('kaarten/'+k.id,o);zend(`keus/${wie}/${k.id}`,1);for(const q of ['#m-titel','#m-tekst','#m-plek','#m-foto'])$(q).value='';foto='';toon('swipen');bericht('Je kaart ligt in de stapel bij de anderen.');});
+$('#m-klaar').addEventListener('click',()=>{const k=nieuw();if(!k.t){$('#m-fout').textContent='Geef je idee eerst een naam.';$('#m-titel').focus();return}const o={s:k.s,t:k.t,d:k.d,p:k.p,van:k.van||wie,tijd:k.tijd||Date.now()};if(foto)o.foto=foto;if(bewerk){zendEcht('kaarten/'+k.id,o);bewerkKaart('');toon('alle');bericht('Bewaard. Iedereen ziet de nieuwe versie.');return}ken.add(k.id);zend('kaarten/'+k.id,o);if(!ZET)zend(`keus/${wie}/${k.id}`,1);for(const q of ['#m-titel','#m-tekst','#m-plek','#m-foto'])$(q).value='';foto='';toon(ZET?'alle':'swipen');bericht('Je kaart ligt in de stapel bij de anderen.');});
 // --- databank
 const adres=p=>DB+'/k/'+G+p+'.json';
 const ken=new Set();let bron,netT,bezigNet=false;
-const net=t=>{$('#net').textContent=t;$('#net').hidden=!t};
+const net=t=>{if(ZET)t=t||'Klaarzetten: je swipes tellen niet mee';$('#net').textContent=t;$('#net').hidden=!t};
 const ververs=()=>{bouw();if(geladen)for(const k of K)if(k.eigen&&!ken.has(k.id)){ken.add(k.id);if(wie&&k.van!=wie&&ververs.klaar)bericht(`${k.van} legde een kaart in de stapel.`)}ververs.klaar=geladen;
- if(!$('#start').hidden)toonNamen();if(!$('#matches').hidden)lijst();if(!$('#swipen').hidden&&!bezig&&!vast){if(top()!=top3)stapel();else if(over().length)$('#stand').textContent=`Nog ${over().length} ${over().length==1?'kaart':'kaarten'}`}vier()};
-const zend=(p,v)=>{wacht[p]=v;bewaar();bouw();stuur()};
-const stuur=async()=>{if(bezigNet)return;bezigNet=true;try{for(const p of Object.keys(wacht)){const v=wacht[p];const a=await fetch(adres('/'+p.split('/').map(encodeURIComponent).join('/')),{method:v===null?'DELETE':'PUT',body:v===null?undefined:JSON.stringify(v)});if(!a.ok)throw a.status;zet(srv,p,v);if(wacht[p]===v)delete wacht[p];bewaar()}}catch(e){}bezigNet=false;bouw()};
+ if(!$('#start').hidden)toonNamen();if(!$('#alle').hidden&&!$('#a-lijst [data-zeker]'))toonAlle();if(!$('#matches').hidden)lijst();if(!$('#swipen').hidden&&!bezig&&!vast){if(top()!=top3)stapel();else if(over().length)$('#stand').textContent=`Nog ${over().length} ${over().length==1?'kaart':'kaarten'}`}vier()};
+const zendEcht=(p,v)=>{wacht[p]=v;bewaar();bouw();stuur()};
+const zend=(p,v)=>{if(ZET&&p.startsWith('keus/')){const id=p.split('/')[2];if(v===null)delete proef[id];else proef[id]=v;bouw();return}zendEcht(p,v)};
+const gelijk=(a,b)=>!!a&&!!b&&JSON.stringify(Object.entries(a).sort())==JSON.stringify(Object.entries(b).sort());
+const stuur=async()=>{if(bezigNet)return;bezigNet=true;let nee=false;try{const had=new Map();for(let p;(p=Object.keys(wacht).find(q=>!had.has(q)||had.get(q)!==wacht[q]))!==undefined;){const v=wacht[p];had.set(p,v);const a=await fetch(adres('/'+p.split('/').map(encodeURIComponent).join('/')),{method:v===null?'DELETE':'PUT',body:v===null?undefined:JSON.stringify(v)}),klaar=()=>{if(wacht[p]===v)delete wacht[p];bewaar()};
+ if(a.ok){zet(srv,p,v);klaar();continue}
+ // aanpassen, wissen of verbergen mag pas met de nieuwe regels: niet blijven proberen
+ const oud=p.startsWith('kaarten/')&&srv.kaarten?.[p.slice(8)];if((a.status==401||a.status==403)&&geladen&&(oud||p.startsWith('verborgen/'))){klaar();if(!gelijk(oud,v))nee=true}}}catch(e){}bezigNet=false;bouw();if(nee){ververs();bericht('Dit mag nog niet. Plak eerst de nieuwe regels in Firebase.')}};
 setInterval(()=>{if(Object.keys(wacht).length)stuur()},4000);
 const luister=()=>{bron?.close();const b=bron=new EventSource(adres(''));
- const krijg=(e,f)=>{const {path,data}=JSON.parse(e.data);f(path,data);for(const p in wacht)if(p.startsWith('kaarten/')&&srv.kaarten?.[p.slice(8)])delete wacht[p];geladen=true;clearTimeout(netT);netT=0;net('');ververs()};
+ const krijg=(e,f)=>{const {path,data}=JSON.parse(e.data);f(path,data);geladen=true;clearTimeout(netT);netT=0;net('');ververs()};
  b.addEventListener('put',e=>krijg(e,(p,d)=>{if(p=='/')srv=d||{};else zet(srv,p,d)}));
  b.addEventListener('patch',e=>krijg(e,(p,d)=>{for(const k in d)zet(srv,p+'/'+k,d[k])}));
  b.onopen=()=>{clearTimeout(netT);netT=0;if(geladen)net('')};
@@ -243,6 +274,6 @@ const luister=()=>{bron?.close();const b=bron=new EventSource(adres(''));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G&&bron?.readyState==2)luister()});
 addEventListener('hashchange',()=>{if(LR.test(location.hash)&&location.hash!=link)location.reload()});
 bouw();
-if(!G||W.length<2){$('.hallo p').textContent='Open de link uit jullie groepschat om mee te doen.';$('#wie').hidden=true}else{if(wie)toon('swipen');luister();stuur()}
+if(!G||W.length<2){$('.hallo p').textContent='Open de link uit jullie groepschat om mee te doen.';$('#wie').hidden=true}else{if(ZET){net('');$('[data-n=alle]').hidden=false;$('#onder [data-n=matches]').hidden=true}if(wie){bouw();toon(ZET?'alle':'swipen')}luister();stuur()}
 }
 </script></body></html>
